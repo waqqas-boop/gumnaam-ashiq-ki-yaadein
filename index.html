@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Funny Alarm Clock</title>
+    <style>
+        body {
+            background-color: #f0f0f0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            font-family: 'Arial', sans-serif;
+        }
+        #clock {
+            text-align: center;
+            background: white;
+            border: 2px solid #ffcc00;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+        #time {
+            font-size: 48px;
+            color: #ff6600;
+        }
+        button {
+            padding: 10px 20px;
+            font-size: 18px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <div id="clock">
+        <h1>Funny Alarm Clock</h1>
+        <div id="time">00:00:00</div>
+        <button onclick="setAlarm()">Set Alarm</button>
+        <div id="alarmMsg"></div>
+    </div>
+
+    <script>
+        function updateTime() {
+            const now = new Date();
+            const hours = String(now.getHours()).padStart(2, '0');
+            const minutes = String(now.getMinutes()).padStart(2, '0');
+            const seconds = String(now.getSeconds()).padStart(2, '0');
+            document.getElementById('time').innerText = `${hours}:${minutes}:${seconds}`;
+        }
+
+        function setAlarm() {
+            const alarmMsg = document.getElementById('alarmMsg');
+            alarmMsg.innerText = 'Wake up and smell the funny coffee!';
+            setTimeout(() => {
+                alert('Time to get up! 😂');
+            }, 5000); // Alarm goes off in 5 seconds for demonstration
+        }
+
+        setInterval(updateTime, 1000);
+    </script>
+</body>
+</html>
